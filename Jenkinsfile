@@ -12,23 +12,29 @@ pipeline {
 
         stage('Docker Login') {
             steps {
-                bat 'docker login -u varshap25 -p Varsha@2503'
+                bat 'docker login -u shrija12 -p Shrija*2510'
             }
         }
 
         stage('Push Docker Image to Docker Hub') {
             steps {
                 echo "Push Docker Image to Docker Hub"
-                bat "docker tag kubdemoapp:v1 varshap25/week9:kubeimage1"
-                bat "docker push varshap25/week9:kubeimage1"
+                bat "docker tag kubdemoapp:v1 shrija12/week9:kubeimage1"
+                bat "docker push shrija12/week9:kubeimage1"
             }
         }
 
         stage('Deploy to Kubernetes') {
             steps {
-                // apply deployment & service
-                bat 'kubectl apply -f deployment.yaml --validate=false'
-                bat 'kubectl apply -f service.yaml'
+                echo "Deploying to Kubernetes cluster"
+
+                // ✅ Add kubeconfig environment variable
+                bat '''
+                set KUBECONFIG=C:\\Users\\Shrija reddy\\.kube\\config
+                kubectl cluster-info
+                kubectl apply -f deployment.yaml
+                kubectl apply -f service.yaml
+                '''
             }
         }
     }
